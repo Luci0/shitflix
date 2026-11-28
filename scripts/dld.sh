@@ -25,8 +25,8 @@ Options:
   -q <title>         : Title of the movie or show to search for (required). This is the actual search term passed to the api.
   -Q <extra_search>  : Additional search query to filter results. (One may filter by quality here, like 1080, 4k, etc ...)
   -c <codec_search>  : Similar to -Q, but for codec specific searches. (264, 265, etc ...)
-  -m                 : Set download directory to movies. ($DOWNLOADS_DIR/movies)
-  -s                 : Set download directory to shows. ($DOWNLOADS_DIR/shows)
+  -m                 : Set download directory to movies. ($DEFAULT_DOWNLOAD_DIR/movies, default /downloads/movies)
+  -s                 : Set download directory to shows. ($DEFAULT_DOWNLOAD_DIR/shows, default /downloads/shows)
   -x                 : Execute the download of the best result. (Requires -m or -s to be set). The best result is the
                         smallest file that matches the search criteria.
   -d                 : Enable debug mode.
@@ -87,7 +87,7 @@ while getopts "dmsxzQ:q:f:c:" flag; do
       usage
       exit 1
     fi
-    saveDir=/downloads/movies;
+    saveDir="${DEFAULT_DOWNLOAD_DIR:-/downloads}/movies";
    ;;
    s)
     if [ -n "$saveDir" ]; then
@@ -95,7 +95,7 @@ while getopts "dmsxzQ:q:f:c:" flag; do
       usage
       exit 1
     fi
-    saveDir=/downloads/shows;
+    saveDir="${DEFAULT_DOWNLOAD_DIR:-/downloads}/shows";
    ;;
    \?)
     echo 'Invalid option: -'"$OPTARG";
